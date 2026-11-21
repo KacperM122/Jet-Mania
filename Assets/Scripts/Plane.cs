@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -41,6 +43,8 @@ public class Plane : MonoBehaviour
     private float nextTimeToFire = 0f;
 
     Rigidbody rb;
+
+    public GameObject missile;
 
 
     private float responseModifier
@@ -95,21 +99,10 @@ public class Plane : MonoBehaviour
         // pociski rakietowe
         if (Input.GetButtonDown("Fire1"))
         {
-            // wystrzelenie pocisku w stronê celu
-            GameObject missile = Instantiate(missilePrefab, missileSpawner.transform.position, missileSpawner.transform.rotation);
-            if (targetingSystem.currentTarget != null)
-            {
-                missile.GetComponent<HomingMissile>().targetPosition = targetingSystem.currentTarget.transform;
-            }
+            ActivateMissile(missile);
 
-            if (missileSpawner.name == "MissileSpawnerRight")
-            {
-                missileSpawner = GameObject.Find("MissileSpawnerLeft");
-            }
-            else if (missileSpawner.name == "MissileSpawnerLeft")
-            {
-                missileSpawner = GameObject.Find("MissileSpawnerRight");
-            }
+            // przypisanie rakiety po drugiej stronie
+            missile = missileSpawner.transform.GetChild(0).gameObject;
         }
 
         // strzelanie
@@ -161,6 +154,35 @@ public class Plane : MonoBehaviour
             {
                 enemy.TakeDamage(damage);
             }
+        }
+    }
+
+    IEnumerator SpawnMissile(Transform spawnPoint)
+    {
+        yield return new WaitForSeconds(3f);
+
+        GameObject missile = Instantiate(missilePrefab, spawnPoint);
+    }
+
+    private void ActivateMissile(GameObject missile)
+    {
+        missile.GetComponent<HomingMissile>().enabled = true;
+
+        if (targetingSystem.currentTarget != null)
+        {
+            missile.GetComponent<HomingMissile>().targetPosition = targetingSystem.currentTarget.transform;
+        }
+
+        StartCoroutine(SpawnMissile(missileSpawner.transform));
+
+        // zmiana spawnera rakiet
+        if (missileSpawner.name == "MissileSpawnerRight")
+        {
+            missileSpawner = GameObject.Find("MissileSpawnerLeft");
+        }
+        else if (missileSpawner.name == "MissileSpawnerLeft")
+        {
+            missileSpawner = GameObject.Find("MissileSpawnerRight");
         }
     }
 

@@ -5,7 +5,7 @@ public class HomingMissile : MonoBehaviour
 {
     public Transform targetPosition;
     public float additionalSpeed = 10f;
-    public float rotateSpeed = .03f;
+    public float rotateSpeed = 1f;
     public float damage = 10f;
 
     public ParticleSystem explosionEffect;
@@ -22,19 +22,24 @@ public class HomingMissile : MonoBehaviour
         plane = GameObject.FindGameObjectWithTag("Player");
         speed = plane.GetComponent<Rigidbody>().linearVelocity.magnitude;
 
+        rb.isKinematic = false;
+        rb.useGravity = true;
+
         StartCoroutine(AddSpeed());
     }
 
     //opóŸniony start rakiety
     IEnumerator AddSpeed()
     {
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.5f);
 
+        rb.useGravity = false;
         speed += additionalSpeed;
     }
 
     void FixedUpdate()
     {
+        //ustalanie kierunku lotu rakiety
         if (targetPosition != null)
         {
             Vector3 direction = targetPosition.position - rb.position;
