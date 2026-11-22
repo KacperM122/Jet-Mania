@@ -5,14 +5,13 @@ public class MainMenu : MonoBehaviour
 {
     public GameObject titleScreen;
     public GameObject missionSelectScreen;
-    public GameObject missionDetails;
 
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync("Level01");
     }
 
-    public void ShowLevelDescription()
+    public void ShowLevelSelection()
     {
         titleScreen.SetActive(false);
         missionSelectScreen.SetActive(true);
@@ -23,8 +22,8 @@ public class MainMenu : MonoBehaviour
         Application.Quit();
     }
 
-    public void ShowMissionDecription()
+    public void ShowMissionDetails(GameObject details)
     {
-        missionDetails.SetActive(true);
+        details.SetActive(true);
     }
 }
