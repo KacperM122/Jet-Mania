@@ -4,16 +4,27 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public GameObject titleScreen;
-    public GameObject descriptionScreen;
+    public GameObject missionSelectScreen;
+    public GameObject missionDetails;
 
     public void PlayGame()
     {
-        SceneManager.LoadSceneAsync("SampleScene");
+        SceneManager.LoadSceneAsync("Level01");
     }
 
     public void ShowLevelDescription()
     {
         titleScreen.SetActive(false);
-        descriptionScreen.SetActive(true);
+        missionSelectScreen.SetActive(true);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+
+    public void ShowMissionDecription()
+    {
+        missionDetails.SetActive(true);
     }
 }

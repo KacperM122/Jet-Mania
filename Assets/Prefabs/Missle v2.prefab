@@ -4994,6 +4994,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HomingMissile
   targetPosition: {fileID: 0}
   additionalSpeed: 100
-  rotateSpeed: 1
+  rotateSpeed: 0.05
   damage: 10
   explosionEffect: {fileID: 1602962819119396185, guid: a3e7639e66e59af4b96729dcf04f1ae6, type: 3}
