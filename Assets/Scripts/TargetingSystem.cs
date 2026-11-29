@@ -60,7 +60,7 @@ public class TargetingSystem : MonoBehaviour
             marker.transform.position = markerPos;
         }
 
-        targetsNumUI.text = "Cele: " + allTargets.Length.ToString();
+        targetsNumUI.text = "TARGETS: " + allTargets.Length.ToString();
 
         if (allTargets.Length == 0) 
         {
