@@ -70,7 +70,7 @@ public class Plane : MonoBehaviour
 
         
 
-        speedUI.text = "Prêdkoœæ: " + rb.linearVelocity.magnitude.ToString("0");
+        speedUI.text = "SPEED " + rb.linearVelocity.magnitude.ToString("0");
 
     }
 

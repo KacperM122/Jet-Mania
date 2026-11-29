@@ -6,9 +6,9 @@ public class MainMenu : MonoBehaviour
     public GameObject titleScreen;
     public GameObject missionSelectScreen;
 
-    public void PlayGame()
+    public void ChangeScene(string sceneName)
     {
-        SceneManager.LoadSceneAsync("Level01");
+        SceneManager.LoadScene(sceneName);
     }
 
     public void ShowLevelSelection()
