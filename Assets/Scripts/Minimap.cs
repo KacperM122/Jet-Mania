@@ -4,12 +4,10 @@ public class Minimap : MonoBehaviour
 {
     public Transform player;
 
-    float distance = 150f;
-
     private void LateUpdate()
     {
         Vector3 newPosition = player.position;
-        newPosition.y += distance;
+        newPosition.y += transform.position.y;
         transform.position = newPosition;
 
         transform.rotation = Quaternion.Euler(90f, player.eulerAngles.y, 0f);
