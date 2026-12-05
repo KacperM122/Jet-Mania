@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Reflection;
 using TMPro;
@@ -44,7 +45,7 @@ public class Plane : MonoBehaviour
 
     Rigidbody rb;
 
-    public GameObject missile;
+    public GameObject currentMissile;
 
 
     private float responseModifier
@@ -99,10 +100,14 @@ public class Plane : MonoBehaviour
         // pociski rakietowe
         if (Input.GetButtonDown("Fire1"))
         {
-            ActivateMissile(missile);
-
-            // przypisanie rakiety po drugiej stronie
-            missile = missileSpawner.transform.GetChild(0).gameObject;
+            if (currentMissile != null)
+            {
+                ActivateMissile(currentMissile);
+            }
+            else
+            {
+                Debug.Log("No missiles");
+            }
         }
 
         // strzelanie
@@ -157,11 +162,17 @@ public class Plane : MonoBehaviour
         }
     }
 
+    // spawn nowej rakiety po 3 sekundach
     IEnumerator SpawnMissile(Transform spawnPoint)
     {
         yield return new WaitForSeconds(3f);
 
         GameObject missile = Instantiate(missilePrefab, spawnPoint);
+
+        if (currentMissile == null)
+        {
+            currentMissile = missile;
+        }
     }
 
     private void ActivateMissile(GameObject missile)
@@ -172,6 +183,9 @@ public class Plane : MonoBehaviour
         {
             missile.GetComponent<HomingMissile>().targetPosition = targetingSystem.currentTarget.transform;
         }
+
+        missile.transform.SetParent(null);
+        currentMissile = null;
 
         StartCoroutine(SpawnMissile(missileSpawner.transform));
 
