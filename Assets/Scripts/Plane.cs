@@ -190,14 +190,14 @@ public class Plane : MonoBehaviour
         StartCoroutine(SpawnMissile(missileSpawner.transform));
 
         // zmiana spawnera rakiet
-        if (missileSpawner.name == "MissileSpawnerRight")
-        {
-            missileSpawner = GameObject.Find("MissileSpawnerLeft");
-        }
-        else if (missileSpawner.name == "MissileSpawnerLeft")
-        {
-            missileSpawner = GameObject.Find("MissileSpawnerRight");
-        }
+        //if (missileSpawner.name == "MissileSpawnerRight")
+        //{
+        //    missileSpawner = GameObject.Find("MissileSpawnerLeft");
+        //}
+        //else if (missileSpawner.name == "MissileSpawnerLeft")
+        //{
+        //    missileSpawner = GameObject.Find("MissileSpawnerRight");
+        //}
     }
 
 }
