@@ -3,6 +3,7 @@ using System.Collections;
 using System.Reflection;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Assemblies;
 using UnityEngine.Audio;
 using static Unity.VisualScripting.Member;
 
@@ -48,6 +49,8 @@ public class Plane : MonoBehaviour
     public GameObject missileSpawnerLeft;
     public GameObject missileRight;
     public GameObject missileLeft;
+
+    public GameObject currentSpawner;
 
 
     private float responseModifier
@@ -102,16 +105,13 @@ public class Plane : MonoBehaviour
         // pociski rakietowe
         if (Input.GetButtonDown("Fire1"))
         {
-            if (missileRight != null && missileLeft)
+            if (missileRight == null && missileLeft == null)
             {
-                ActivateMissile(missileSpawnerRight, missileRight);
-                missileRight = null;
-                ActivateMissile(missileSpawnerLeft, missileLeft);
-                missileLeft = null;
+                Debug.Log("No missiles");
             }
             else
             {
-                Debug.Log("No missiles");
+                SwitchRocketSpawnSide(currentSpawner);
             }
         }
 
@@ -175,9 +175,26 @@ public class Plane : MonoBehaviour
         if (spawnPoint.name == "MissileSpawnerRight") 
         {
             missileRight = Instantiate(missilePrefab, spawnPoint);
-        } else
+        } 
+        else
         {
             missileLeft = Instantiate(missilePrefab, spawnPoint);
+        }
+    }
+
+    private void SwitchRocketSpawnSide(GameObject spawnSide)
+    {
+        if (spawnSide.name == "MissileSpawnerRight")
+        {
+            ActivateMissile(spawnSide, missileRight);
+            missileRight = null;
+            currentSpawner = missileSpawnerLeft;
+        } 
+        else if (spawnSide.name == "MissileSpawnerLeft")
+        {
+            ActivateMissile(spawnSide, missileLeft);
+            missileLeft = null;
+            currentSpawner = missileSpawnerRight;
         }
     }
 

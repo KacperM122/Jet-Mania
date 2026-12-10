@@ -751,6 +751,7 @@ MonoBehaviour:
   missileSpawnerLeft: {fileID: 2094078289}
   missileRight: {fileID: 1431362181}
   missileLeft: {fileID: 1922379825}
+  currentSpawner: {fileID: 234510908}
 --- !u!82 &97078116
 AudioSource:
   m_ObjectHideFlags: 0
