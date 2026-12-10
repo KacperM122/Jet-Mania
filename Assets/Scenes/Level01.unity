@@ -745,10 +745,12 @@ MonoBehaviour:
   engineParticle: {fileID: 1445732022}
   audioSource: {fileID: 97078116}
   audioSourceEngine: {fileID: 97078119}
-  missileSpawner: {fileID: 234510908}
   missilePrefab: {fileID: 4223193252051262227, guid: db2de0bf36008b2468de74bbb632a6dc, type: 3}
   speedUI: {fileID: 1738318380}
-  currentMissile: {fileID: 1431362181}
+  missileSpawnerRight: {fileID: 234510908}
+  missileSpawnerLeft: {fileID: 2094078289}
+  missileRight: {fileID: 1431362181}
+  missileLeft: {fileID: 1922379825}
 --- !u!82 &97078116
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3855,6 +3857,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738318378}
   m_CullTransparentMesh: 1
+--- !u!1 &1922379825 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4223193252051262227, guid: db2de0bf36008b2468de74bbb632a6dc, type: 3}
+  m_PrefabInstance: {fileID: 4697728551343467220}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1930760846
 GameObject:
   m_ObjectHideFlags: 0

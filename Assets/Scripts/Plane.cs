@@ -29,7 +29,6 @@ public class Plane : MonoBehaviour
     public AudioSource audioSource;
     public AudioSource audioSourceEngine;
 
-    public GameObject missileSpawner;
     public GameObject missilePrefab;
 
     public TextMeshProUGUI speedUI;
@@ -45,7 +44,10 @@ public class Plane : MonoBehaviour
 
     Rigidbody rb;
 
-    public GameObject currentMissile;
+    public GameObject missileSpawnerRight;
+    public GameObject missileSpawnerLeft;
+    public GameObject missileRight;
+    public GameObject missileLeft;
 
 
     private float responseModifier
@@ -100,9 +102,12 @@ public class Plane : MonoBehaviour
         // pociski rakietowe
         if (Input.GetButtonDown("Fire1"))
         {
-            if (currentMissile != null)
+            if (missileRight != null && missileLeft)
             {
-                ActivateMissile(currentMissile);
+                ActivateMissile(missileSpawnerRight, missileRight);
+                missileRight = null;
+                ActivateMissile(missileSpawnerLeft, missileLeft);
+                missileLeft = null;
             }
             else
             {
@@ -163,19 +168,20 @@ public class Plane : MonoBehaviour
     }
 
     // spawn nowej rakiety po 3 sekundach
-    IEnumerator SpawnMissile(Transform spawnPoint)
+    IEnumerator SpawnMissile(Transform spawnPoint, GameObject missileSide)
     {
         yield return new WaitForSeconds(3f);
-
-        GameObject missile = Instantiate(missilePrefab, spawnPoint);
-
-        if (currentMissile == null)
+   
+        if (spawnPoint.name == "MissileSpawnerRight") 
         {
-            currentMissile = missile;
+            missileRight = Instantiate(missilePrefab, spawnPoint);
+        } else
+        {
+            missileLeft = Instantiate(missilePrefab, spawnPoint);
         }
     }
 
-    private void ActivateMissile(GameObject missile)
+    private void ActivateMissile(GameObject missileSpawner, GameObject missile)
     {
         missile.GetComponent<HomingMissile>().enabled = true;
 
@@ -185,9 +191,8 @@ public class Plane : MonoBehaviour
         }
 
         missile.transform.SetParent(null);
-        currentMissile = null;
 
-        StartCoroutine(SpawnMissile(missileSpawner.transform));
+        StartCoroutine(SpawnMissile(missileSpawner.transform, missile));
 
         // zmiana spawnera rakiet
         //if (missileSpawner.name == "MissileSpawnerRight")
