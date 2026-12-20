@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.Audio;
-using static Unity.VisualScripting.Member;
 
 public class Plane : MonoBehaviour
 {
